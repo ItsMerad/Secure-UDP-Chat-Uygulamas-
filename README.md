@@ -1,39 +1,51 @@
-# Secure UDP Chat Uygulaması
+# 🔐 Secure UDP Chat Application
 
-## Proje Açıklaması
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyCryptodome](https://img.shields.io/badge/Library-PyCryptodome-yellow?style=for-the-badge&logo=codeforces&logoColor=black)
+![Protocols](https://img.shields.io/badge/Protocol-UDP%20%7C%20Diffie--Hellman%20%7C%20AES-red?style=for-the-badge)
+![Security](https://img.shields.io/badge/Security-SHA--256%20%7C%20Salted--Hashing-blue?style=for-the-badge)
 
-Bu proje, Diffie-Hellman anahtar değişimi ve AES şifreleme kullanarak güvenli haberleşme sağlayan bir UDP tabanlı chat uygulamasıdır. Sunucu-istemci mimarisiyle tasarlanmıştır ve kullanıcı kimlik doğrulama sistem söz konusudur.
+Bu proje, **Diffie-Hellman** anahtar değişimi ve **AES-CBC** şifreleme algoritmalarını kullanarak uçtan uca güvenli haberleşme sağlayan Python tabanlı bir UDP sohbet uygulamasıdır. Akademik bir ağ güvenliği perspektifiyle tasarlanmış olup güvenli kimlik doğrulama sistemine sahiptir.
 
-## Özellikler
+---
 
-### 🔐 Güvenlik
-- **Diffie-Hellman (DH) Anahtar Değişimi**: İlk bağlantıda oturum anahtarı güvenli şekilde aksetiştirilir
-- **AES-CBC Şifreleme**: Tüm mesajlar 128-bit AES-CBC algoritması ile şifrelenir
-- **SHA-256 Hashleme**: Parolalar 16-byte tuz (salt) ile SHA-256 algoritması kullanılarak hashlenmiştir
-- **UDP Protokolü**: Hafif ve hızlı veri iletimi
+## 🏗️ Sistem Mimarisi
+
+Uygulama, güvenli bir kanal oluşturmak için aşağıdaki adımları izler:
+
+
+
+1.  **Anahtar Değişimi:** Diffie-Hellman (DH) protokolü ile taraflar ortak bir gizli anahtar (shared secret) üzerinde anlaşır.
+2.  **Kalıcı Güvenlik:** Üretilen anahtar SHA-256 ile hashlenerek 16-byte'lık **AES** anahtarına dönüştürülür.
+3.  **Şifreli İletişim:** Tüm mesajlar **AES-128-CBC** modu kullanılarak şifrelenir ve UDP üzerinden iletilir.
+
+---
+
+## 🚀 Özellikler
+
+### 🔐 Güvenlik Katmanı
+* **Diffie-Hellman (DH):** Güvensiz bir kanal üzerinden güvenli anahtar aktarımı.
+* **AES-CBC Şifreleme:** 128-bit simetrik şifreleme ile mesaj gizliliği.
+* **SHA-256 Hashing:** Parolalar 16-byte rastgele **salt (tuz)** eklenerek güvenli şekilde saklanır.
+* **Oturum Yönetimi:** Kimliği doğrulanmış ve doğrulanmamış istemciler arasında tam ayrım.
 
 ### 👥 Kullanıcı Yönetimi
-- Kullanıcı kaydı (SECURE_SIGNUP)
-- Kullanıcı girişi (SECURE_SIGNIN)
-- Kimlik doğrulu ve kimliği doğrulanmamış istemciler arasında ayırım
-- `credentials.json` dosyasında depolanan kimlik bilgileri
+* `credentials.json` üzerinde JSON tabanlı veri depolama.
+* `SECURE_SIGNUP`: Yeni kullanıcı kaydı.
+* `SECURE_SIGNIN`: Kimlik doğrulama ve giriş sistemi.
 
-### 💬 Chat Fonksiyonları
-- Gerçek zamanlı mesajlaşma
-- Kimlik doğrulanmış kullanıcılara özel iletişim
-- Dinamik port atama
+---
 
-## Dosya Yapısı
+## 📂 Dosya Yapısı
 
-```
+```text
 ProblemSet 3/
 ├── Server_Client/
-│   ├── Server.py          # UDP Chat Sunucusu
-│   ├── client.py          # UDP Chat İstemcisi
-│   └── README.md          # Bu dosya
-└── credentials.json        # Kullanıcı kimlik bilgileri (salt + hashed password)
+│   ├── Server.py          # Merkezi UDP Sohbet Sunucusu
+│   ├── client.py          # Şifreli Sohbet İstemcisi
+│   └── README.md          # Proje Dokümantasyonu
+└── credentials.json       # Salted & Hashed Kimlik Bilgileri
 ```
-
 ## Kullanılan Teknolojiler
 
 - **Python 3.x**
@@ -52,19 +64,11 @@ pip install pycryptodome
 
 ## Kullanım
 
-### Sunucuyu Başlatma
-```bash
-cd ProblemSet\ 3/Server_Client
-python Server.py
-```
+### Sunucuyu Başlat
 
 Varsayılan olarak sunucu UDP port üzerinde çalışır ve `192.168.1.6` IP adresinde hizmet verir.
 
-### İstemciyi Başlatma
-```bash
-cd ProblemSet\ 3/Server_Client
-python client.py <sunucu_ip> <sunucu_port>
-```
+### İstemciyi Başlat
 
 ### Örnek Kullanım
 
